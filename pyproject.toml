@@ -1,0 +1,38 @@
+[project]
+name = "edgar-ingest"
+version = "0.1.0"
+description = "Rate-limited, idempotent downloader for SEC EDGAR filings"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.28",
+    "typer>=0.29",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.2",
+    "pytest-httpx>=0.36",
+    "ruff>=0.17",
+    "mypy>=2.4",
+]
+
+[project.scripts]
+edgar-ingest = "edgar_ingest.cli:app"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
